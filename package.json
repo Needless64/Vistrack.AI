@@ -1,0 +1,13 @@
+{
+  "name": "visual-refactor-assistant",
+  "version": "1.0.0",
+  "description": "Chrome extension for visual refactor prompt generation",
+  "scripts": {
+    "build": "tsc && node build.js",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.3.3"
+  }
+}

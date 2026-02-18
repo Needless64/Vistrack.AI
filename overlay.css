@@ -1,0 +1,271 @@
+/* Overlay highlight box - Base */
+.vra-highlight {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2147483646;
+  transition: all 0.15s ease;
+  background: transparent;
+}
+
+/* Shared rotating gradient animation */
+@keyframes vra-rotate-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Style 1: Neon – rotating blue/orange ring */
+.vra-highlight.style-neon {
+  border: 3px solid transparent;
+  border-image: conic-gradient(
+    #3b82f6,
+    #fb923c,
+    #3b82f6
+  ) 1;
+  box-shadow: 
+    0 0 12px rgba(59, 130, 246, 0.6),
+    0 0 24px rgba(251, 146, 60, 0.4);
+  animation: vra-rotate-ring 2s linear infinite;
+}
+
+/* Style 2: Electric – rotating white/blue ring */
+.vra-highlight.style-electric {
+  border: 2px solid transparent;
+  border-image: conic-gradient(
+    #ffffff,
+    #c7d2fe,
+    #ffffff
+  ) 1;
+  box-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.7),
+    0 0 20px rgba(200, 200, 255, 0.5);
+  animation: vra-rotate-ring 0.8s linear infinite;
+}
+
+/* Style 3: Magic Circle - Red mystical ring with particles */
+.vra-highlight.style-cosmic {
+  background: transparent;
+  border: 3px solid #ff1744;
+  box-shadow: 
+    0 0 10px rgba(255, 23, 68, 0.8),
+    0 0 20px rgba(255, 23, 68, 0.6),
+    0 0 30px rgba(255, 23, 68, 0.4),
+    inset 0 0 15px rgba(255, 23, 68, 0.3);
+  animation: magic-pulse 2s ease-in-out infinite;
+  position: relative;
+  overflow: visible;
+  z-index: 2147483646;
+}
+
+/* Inner glow ring */
+.vra-highlight.style-cosmic::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(255, 23, 68, 0.6);
+  border-radius: inherit;
+  box-shadow: 
+    0 0 10px rgba(255, 23, 68, 0.8),
+    inset 0 0 10px rgba(255, 23, 68, 0.5);
+  animation: magic-inner-pulse 2s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+/* Outer energy ring */
+.vra-highlight.style-cosmic::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(255, 23, 68, 0.4);
+  border-radius: inherit;
+  box-shadow: 0 0 20px rgba(255, 23, 68, 0.6);
+  animation: magic-outer-pulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes magic-pulse {
+  0%, 100% {
+    border-color: #ff1744;
+    box-shadow: 
+      0 0 10px rgba(255, 23, 68, 0.8),
+      0 0 20px rgba(255, 23, 68, 0.6),
+      0 0 30px rgba(255, 23, 68, 0.4),
+      inset 0 0 15px rgba(255, 23, 68, 0.3);
+  }
+  50% {
+    border-color: #ff5252;
+    box-shadow: 
+      0 0 15px rgba(255, 82, 82, 1),
+      0 0 30px rgba(255, 23, 68, 0.8),
+      0 0 45px rgba(255, 23, 68, 0.6),
+      inset 0 0 20px rgba(255, 23, 68, 0.5);
+  }
+}
+
+@keyframes magic-inner-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes magic-outer-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+
+/* Changed element highlight */
+.vra-changed-highlight {
+  position: absolute;
+  pointer-events: none;
+  border: 3px solid #10b981;
+  background: rgba(16, 185, 129, 0.15);
+  z-index: 2147483646;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2),
+              0 0 20px rgba(16, 185, 129, 0.4);
+  animation: flash-green 1.5s ease-in-out 3;
+}
+
+@keyframes flash-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Floating deactivate button */
+.vra-deactivate-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  z-index: 2147483647;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.vra-deactivate-btn:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.vra-deactivate-btn::before {
+  content: '✕';
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Style picker */
+.vra-style-picker {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 12px;
+  z-index: 2147483647;
+  pointer-events: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.vra-style-picker-label {
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.vra-style-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  border: 2px solid transparent;
+}
+
+.vra-style-option:hover {
+  transform: scale(1.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.vra-style-option.active {
+  border-color: white;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.vra-style-option.neon {
+  background: conic-gradient(#3b82f6, #fb923c, #3b82f6);
+  animation: vra-rotate-ring 2s linear infinite;
+}
+
+.vra-style-option.electric {
+  background: conic-gradient(#ffffff, #c7d2fe, #ffffff);
+  animation: vra-rotate-ring 0.8s linear infinite;
+}
+
+.vra-style-option.cosmic {
+  background: radial-gradient(circle, #ff1744 0%, #8b0000 100%);
+  box-shadow: 0 0 15px rgba(255, 23, 68, 0.8);
+  animation: style-magic-preview 2s ease-in-out infinite;
+}
+
+@keyframes style-magic-preview {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 23, 68, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 82, 82, 1);
+  }
+}
+
+.vra-inspect-hint {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 2147483647;
+  pointer-events: none;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
