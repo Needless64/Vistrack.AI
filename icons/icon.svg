@@ -1,0 +1,48 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="64" fill="#3B82F6"/>
+  
+  <!-- Robot cat body -->
+  <g transform="translate(64, 64)">
+    <!-- Main body (white circle) -->
+    <circle cx="0" cy="0" r="32" fill="white"/>
+    
+    <!-- Left ear -->
+    <path d="M -20 -28 L -12 -38 L -8 -28 Z" fill="white"/>
+    <path d="M -18 -30 L -12 -36 L -10 -30 Z" fill="#E5E7EB"/>
+    
+    <!-- Right ear -->
+    <path d="M 8 -28 L 12 -38 L 20 -28 Z" fill="white"/>
+    <path d="M 10 -30 L 12 -36 L 18 -30 Z" fill="#E5E7EB"/>
+    
+    <!-- Visor/face (dark oval) -->
+    <ellipse cx="0" cy="-4" rx="24" ry="16" fill="#1F2937"/>
+    
+    <!-- Left eye dots (blue) -->
+    <circle cx="-10" cy="-6" r="1.5" fill="#3B82F6"/>
+    <circle cx="-7" cy="-8" r="1.5" fill="#3B82F6"/>
+    <circle cx="-4" cy="-6" r="1.5" fill="#3B82F6"/>
+    
+    <!-- Right eye dots (blue) -->
+    <circle cx="4" cy="-6" r="1.5" fill="#3B82F6"/>
+    <circle cx="7" cy="-8" r="1.5" fill="#3B82F6"/>
+    <circle cx="10" cy="-6" r="1.5" fill="#3B82F6"/>
+    
+    <!-- Tail -->
+    <path d="M 28 8 Q 38 4 40 -4" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+    
+    <!-- Tail tip -->
+    <circle cx="40" cy="-4" r="3" fill="white"/>
+    
+    <!-- Left side circle detail -->
+    <circle cx="-22" cy="2" r="6" fill="white" opacity="0.8"/>
+    <circle cx="-22" cy="2" r="4" fill="#E5E7EB"/>
+    
+    <!-- Right side circle detail -->
+    <circle cx="22" cy="2" r="6" fill="white" opacity="0.8"/>
+    <circle cx="22" cy="2" r="4" fill="#E5E7EB"/>
+    
+    <!-- Shadow effect -->
+    <ellipse cx="0" cy="36" rx="20" ry="4" fill="#1F2937" opacity="0.2"/>
+  </g>
+</svg>
